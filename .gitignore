@@ -1,0 +1,30 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+# Node.js
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Environment files
+.env.*
+# Local desktop assistant files
+/.vscode/
+/build/
+/dist/
+/node_modules/
+/package.json
+/package-lock.json
+/*.spec
+/interface.py
+/interface - backup.py
+/main.py
+/computer_control.py
+/orb.py
+/speech_worker.py
+/voice_test.py
+/logo.png
+/logo.ico
