@@ -36,7 +36,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/login",
+        "http://127.0.0.1:8001/login",
         {
           method: "POST",
           headers: {
@@ -95,7 +95,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/chat",
+        "http://127.0.0.1:8001/chat",
         {
           method: "POST",
           headers: {

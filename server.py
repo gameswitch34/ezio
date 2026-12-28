@@ -6,14 +6,25 @@ import hashlib
 import base64
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Header
+from fastapi import FastAPI, HTTPException, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
 from pydantic import BaseModel
 
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+
 load_dotenv()
 
 app = FastAPI(title="EZIO AI API")
+
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,12 +36,16 @@ app.add_middleware(
 
 api_key = os.getenv("GROQ_API_KEY")
 access_code = os.getenv("EZIO_ACCESS_CODE")
+token_secret = os.getenv("EZIO_TOKEN_SECRET")
 
 if not api_key:
     raise RuntimeError("GROQ_API_KEY is missing from .env")
 
 if not access_code:
     raise RuntimeError("EZIO_ACCESS_CODE is missing from .env")
+
+if not token_secret:
+    raise RuntimeError("EZIO_TOKEN_SECRET is missing from .env")
 
 client = OpenAI(
     api_key=api_key,
@@ -48,11 +63,10 @@ class ChatRequest(BaseModel):
 
 def create_token():
     expires = int(time.time()) + (7 * 24 * 60 * 60)
-
     payload = str(expires)
 
     signature = hmac.new(
-        access_code.encode(),
+        token_secret.encode(),
         payload.encode(),
         hashlib.sha256
     ).hexdigest()
@@ -76,7 +90,7 @@ def verify_token(token):
             return False
 
         expected_signature = hmac.new(
-            access_code.encode(),
+            token_secret.encode(),
             expires.encode(),
             hashlib.sha256
         ).hexdigest()
@@ -96,10 +110,11 @@ def home():
 
 
 @app.post("/login")
-def login(request: LoginRequest):
+@limiter.limit("5/minute")
+def login(request: Request, credentials: LoginRequest):
 
     if not hmac.compare_digest(
-        request.access_code,
+        credentials.access_code,
         access_code
     ):
         raise HTTPException(
