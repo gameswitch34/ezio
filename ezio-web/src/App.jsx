@@ -36,7 +36,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "https://ezio-9cf8.noconfig.online/login",
+        "/login",
         {
           method: "POST",
           headers: {
@@ -95,7 +95,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "https://ezio-9cf8.noconfig.online/chat",
+        "/chat",
         {
           method: "POST",
           headers: {
