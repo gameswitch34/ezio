@@ -496,3 +496,125 @@ h1 span {
   font-size: 10px;
   letter-spacing: 2px;
 }
+/* =================================
+   EZIO - MOBILE RESPONSIVE DESIGN
+================================= */
+
+
+/* =================================
+   EZIO - IPHONE RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 700px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+  }
+
+  .app {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    height: 64px;
+    min-height: 64px;
+    padding: 0 15px;
+  }
+
+  .chat-area {
+    width: 100%;
+    padding: 20px 14px;
+  }
+
+  .welcome {
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .orb-container {
+    transform: scale(0.8);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 10vw, 46px);
+    letter-spacing: -2px;
+  }
+
+  .welcome-text {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .composer-area {
+    width: 100%;
+    padding: 10px 12px 18px;
+  }
+
+  .composer {
+    min-height: 58px;
+    padding: 6px 8px 6px 14px;
+    border-radius: 15px;
+  }
+
+  .composer input {
+    font-size: 16px;
+  }
+
+  .messages {
+    width: 100%;
+    padding: 0 4px 20px;
+  }
+
+  .message {
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .login-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 23px;
+  }
+
+  .login-input-wrapper input {
+    font-size: 16px;
+  }
+
+  .login-button {
+    min-height: 52px;
+  }
+}
+
+/* iPhone safe areas */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media screen and (max-width: 700px) {
+    .composer-area {
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+}
